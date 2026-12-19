@@ -1,0 +1,143 @@
+{
+  "nav": {
+    "home": "Home",
+    "rooms": "Rooms & Suites",
+    "dining": "Restaurants & Bars",
+    "events": "Meetings & Events",
+    "spa": "Spa & Gym",
+    "travel": "Excursions",
+    "contact": "Contact & Location",
+    "book": "Book Now",
+    "news": "News",
+    "services": "Services",
+    "about": "About Us",
+    "viewMap": "View map",
+    "call": "Call",
+    "checkReservation": "Check reservation"
+  },
+  "home": {
+    "heroEyebrow": "Talatona · Luanda Sul · Atlantic Ocean",
+    "heroTitle": "PALMEIRAS SUITE HOTEL — LUANDA",
+    "heroSubtitle": "Serene architecture overlooking the Atlantic, signature cuisine, and attentive Angolan hospitality.",
+    "explore": "Explore",
+    "search": {
+      "checkin": "Check-in",
+      "checkout": "Check-out",
+      "guests": "Guests",
+      "guestSingular": "Guest",
+      "guestPlural": "Guests",
+      "submit": "Check availability"
+    },
+    "mission": {
+      "eyebrow": "Our Mission",
+      "title": "Rooted in Angolan hospitality, shaped by contemporary calm.",
+      "body": "Set in Talatona, Palmeiras Suite Hotel pairs generous suites, Atlantic light, and discreet service tailored to both executive stays and coastal retreats.",
+      "cta": "About us"
+    },
+    "suites": {
+      "eyebrow": "Accommodation",
+      "title": "Rooms & Suites",
+      "subtitle": "Six suite categories crafted with tropical timber, natural stone, and open ocean views.",
+      "from": "from",
+      "perNight": "/night",
+      "capacity": "Up to {{count}} guests",
+      "viewAll": "View all suites"
+    },
+    "dining": {
+      "eyebrow": "Table & Lounge",
+      "title": "Restaurants & Bars",
+      "learnMore": "Learn more",
+      "comingSoon": "Coming soon"
+    },
+    "experiences": {
+      "travelEyebrow": "Discovery",
+      "travelTitle": "Excursions",
+      "travelDesc": "Private itineraries along the Luanda coast, Mussulo Island, and Miradouro da Lua.",
+      "travelCta": "Explore tours",
+      "wellnessEyebrow": "Balance",
+      "wellnessTitle": "Well-being",
+      "wellnessDesc": "Botanical treatments, dry sauna, panoramic pool, and a 24-hour fitness studio.",
+      "wellnessCta": "Discover the Spa"
+    }
+  },
+  "footer": {
+    "contacts": "Contacts",
+    "links": "Quick links",
+    "newsletterTitle": "Journal & invitations",
+    "newsletterDesc": "Receive seasonal notes on culinary evenings and preferred rates.",
+    "newsletterPlaceholder": "Your email address",
+    "newsletterConsent": "I agree to receive communications from Palmeiras Suite Hotel.",
+    "subscribe": "Subscribe",
+    "staffArea": "Staff portal",
+    "rights": "© {{year}} Palmeiras Suite Hotel. All rights reserved. Fictional data for academic purposes."
+  },
+  "rooms": {
+    "title": "Rooms & Suites",
+    "subtitle": "Generous proportions where natural light and honest materials compose a quiet sanctuary in Luanda Sul.",
+    "lowSeason": "Low season",
+    "highSeason": "High season",
+    "currentRate": "Current rate",
+    "amenities": "Amenities",
+    "bookThis": "Book this suite"
+  },
+  "dining": {
+    "title": "Restaurants & Bars",
+    "subtitle": "From coastal Angolan cooking to a Japanese robata counter, each table honours fresh produce and unhurried time.",
+    "schedule": "Opening hours"
+  },
+  "events": {
+    "title": "Meetings & Events",
+    "subtitle": "Flexible rooms with natural daylight, refined acoustics, and integrated audiovisual technology.",
+    "theatre": "Theatre",
+    "uShape": "U-Shape",
+    "equipment": "Included equipment",
+    "requestTitle": "Request a proposal",
+    "send": "Send proposal request"
+  },
+  "spa": {
+    "title": "Spa & Gym",
+    "subtitle": "A quiet sanctuary dedicated to physical recovery, botanical rituals, and guided training.",
+    "treatments": "Rituals & Treatments",
+    "accessRules": "Hours & Access Policy"
+  },
+  "travel": {
+    "title": "Excursions & Experiences",
+    "subtitle": "Curated itineraries arranged by our concierge team to explore Luanda and its coastline in comfort.",
+    "inquire": "Request information"
+  },
+  "contact": {
+    "title": "Contact & Location",
+    "subtitle": "Avenida Pedro de Castro Van-Dúnem Loy, Talatona — 20 minutes from central Luanda.",
+    "howToArrive": "Directions",
+    "formTitle": "Send us a message",
+    "name": "Full name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send message"
+  },
+  "booking": {
+    "title": "Book a Suite",
+    "step1": "1. Dates & Suite",
+    "step2": "2. Guest Details",
+    "step3": "3. Confirmation",
+    "search": "Search availability",
+    "nights": "{{count}} night(s)",
+    "availableCount": "{{count}} available",
+    "selectSuite": "Select suite",
+    "fullName": "Full name",
+    "idDoc": "ID / Passport",
+    "nationality": "Nationality",
+    "phone": "Phone",
+    "email": "Email",
+    "continue": "Continue",
+    "back": "Back",
+    "confirm": "Confirm reservation",
+    "successTitle": "Reservation registered",
+    "successDesc": "Your reservation is pending confirmation by our reception desk. Keep the reference code below.",
+    "codeLabel": "Reservation code",
+    "lookupTitle": "Check Reservation",
+    "lookupDesc": "Enter your reservation code and your surname or phone number.",
+    "lookupBtn": "Look up"
+  }
+}

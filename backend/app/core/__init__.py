@@ -1,0 +1,1 @@
+"""Núcleo partilhado do HotelGest."""
