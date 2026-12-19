@@ -81,19 +81,7 @@ cd hotelgest/backend
 
 ---
 
-## 4. Substituir as Imagens Placeholder
-
-As imagens actuais em `frontend/public/img/` são placeholders originais gerados localmente.  
-Para substituir por fotografias reais ou com licença livre, troque os ficheiros mantendo os mesmos nomes:
-
-- `hero-por-do-sol.jpg`, `fachada.jpg`, `terraco.jpg`
-- `junior-suite.jpg`, `standard-king.jpg`, `standard-twin.jpg`, `deluxe-suite.jpg`, `executive-suite.jpg`, `premium-suite.jpg`
-- `restaurante-principal.jpg`, `restaurante-japones.jpg`, `chocolataria.jpg`
-- `spa-ginasio.jpg`, `viagens.jpg`, `reunioes-eventos.jpg`
-
----
-
-## 5. O Que Ficou Como Stub / Para o Grupo
+## 4. O Que Ficou Como Stub / Para o Grupo
 
 1. **M2 (Restaurante e Serviços), M3 (Housekeeping) e M4 (RH e Financeiro)**: routers de exemplo no backend e páginas placeholder no frontend.
 2. **Tabela `funcionario`**: stub mínimo em `backend/app/shared/auth/models.py` (marcado para substituição pela tabela definitiva do M4).
