@@ -2,13 +2,18 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Download, Printer } from "lucide-react";
 import { apiFetch, getStoredToken } from "../../shared/api/client";
-import { adicionarDiasISO, formatarData, hojeISO } from "../../shared/utils/format";
+import { adicionarDiasISO, formatarData, formatarKz, hojeISO } from "../../shared/utils/format";
 import { ReservasShell } from "./ReservasShell";
 
 interface RelatorioOcupacao {
   data_inicio: string;
   data_fim: string;
   media_taxa: number;
+  adr: number;
+  revpar: number;
+  receita_total_estimada: number;
+  reservas_por_origem: Record<string, number>;
+  receita_por_metodo: Record<string, number>;
   dias: Array<{
     data: string;
     quartos_ocupados: number;
@@ -106,8 +111,8 @@ export function RelatoriosPage() {
         {isLoading && <p className="text-sm text-charcoal-muted">A calcular relatório...</p>}
 
         {relatorio && (
-          <div className="print-container bg-ivory-paper border border-charcoal/15 p-6 rounded-sm space-y-4">
-            <div className="flex items-baseline justify-between border-b border-charcoal/10 pb-3">
+          <div className="print-container bg-ivory-paper border border-charcoal/15 p-6 rounded-sm space-y-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-charcoal/10 pb-3">
               <h3 className="font-display text-2xl text-charcoal">
                 Ocupação de {formatarData(relatorio.data_inicio)} a{" "}
                 {formatarData(relatorio.data_fim)}
@@ -118,6 +123,27 @@ export function RelatoriosPage() {
                   {relatorio.media_taxa}%
                 </strong>
               </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+              <div className="p-3 bg-ivory border border-charcoal/10 rounded-sm">
+                <span className="text-xs text-charcoal-muted block">ADR (Tarifa Média Diária)</span>
+                <strong className="font-display text-2xl text-forest">
+                  {formatarKz(relatorio.adr)}
+                </strong>
+              </div>
+              <div className="p-3 bg-ivory border border-charcoal/10 rounded-sm">
+                <span className="text-xs text-charcoal-muted block">RevPAR</span>
+                <strong className="font-display text-2xl text-forest">
+                  {formatarKz(relatorio.revpar)}
+                </strong>
+              </div>
+              <div className="p-3 bg-ivory border border-charcoal/10 rounded-sm">
+                <span className="text-xs text-charcoal-muted block">Receita Estimada</span>
+                <strong className="font-display text-2xl text-charcoal">
+                  {formatarKz(relatorio.receita_total_estimada)}
+                </strong>
+              </div>
             </div>
 
             <table className="w-full text-sm text-left">

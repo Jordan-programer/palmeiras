@@ -1,10 +1,13 @@
-# Python / Backend
+# .NET / Backend
+backend/**/bin/
+backend/**/obj/
 backend/.venv/
 **/__pycache__/
 **/*.py[cod]
 **/.pytest_cache/
 backend/*.db
 backend/*.sqlite3
+*.bak
 backend/.env
 .env
 
@@ -16,6 +19,7 @@ frontend/.vite/
 # Build & Deploy
 *.tar.gz
 *.log
+*.mp4
 
 # IDE / OS
 .vscode/

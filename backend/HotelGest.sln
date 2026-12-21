@@ -1,0 +1,85 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{CCE4A943-DA0D-44F1-AC6B-21EF68F600E2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelGest.Core", "src\HotelGest.Core\HotelGest.Core.csproj", "{A44350D8-67F5-4B8E-BCC7-2692BC091109}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelGest.Auth", "src\HotelGest.Auth\HotelGest.Auth.csproj", "{AEA7DAF5-2C62-4FF2-A967-C9266C2527F3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelGest.Reservas", "src\HotelGest.Reservas\HotelGest.Reservas.csproj", "{892D603B-CD5A-47E7-8A26-61CB8DFEC98B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelGest.Public", "src\HotelGest.Public\HotelGest.Public.csproj", "{FDE75FE0-D09D-4154-BEBC-4F0759C0B8A0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelGest.Restaurante", "src\HotelGest.Restaurante\HotelGest.Restaurante.csproj", "{ABF362C1-11F4-48EA-A249-455860A07127}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelGest.Housekeeping", "src\HotelGest.Housekeeping\HotelGest.Housekeeping.csproj", "{288365DB-BAB7-4F61-8405-5918611E20A7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelGest.RhFinanceiro", "src\HotelGest.RhFinanceiro\HotelGest.RhFinanceiro.csproj", "{95CFF84B-8B97-4CFA-9EC9-CFEA9E97CE30}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelGest.Api", "src\HotelGest.Api\HotelGest.Api.csproj", "{9FC6A861-083F-4F51-9A32-A14C9F86740B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{1B004F05-126E-4BA7-A543-05EB052ECB5D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelGest.Reservas.Tests", "tests\HotelGest.Reservas.Tests\HotelGest.Reservas.Tests.csproj", "{FD456A35-0E68-43CF-A36D-62CF87FA7FD5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A44350D8-67F5-4B8E-BCC7-2692BC091109}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A44350D8-67F5-4B8E-BCC7-2692BC091109}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A44350D8-67F5-4B8E-BCC7-2692BC091109}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A44350D8-67F5-4B8E-BCC7-2692BC091109}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AEA7DAF5-2C62-4FF2-A967-C9266C2527F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AEA7DAF5-2C62-4FF2-A967-C9266C2527F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AEA7DAF5-2C62-4FF2-A967-C9266C2527F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AEA7DAF5-2C62-4FF2-A967-C9266C2527F3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{892D603B-CD5A-47E7-8A26-61CB8DFEC98B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{892D603B-CD5A-47E7-8A26-61CB8DFEC98B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{892D603B-CD5A-47E7-8A26-61CB8DFEC98B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{892D603B-CD5A-47E7-8A26-61CB8DFEC98B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FDE75FE0-D09D-4154-BEBC-4F0759C0B8A0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FDE75FE0-D09D-4154-BEBC-4F0759C0B8A0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FDE75FE0-D09D-4154-BEBC-4F0759C0B8A0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FDE75FE0-D09D-4154-BEBC-4F0759C0B8A0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ABF362C1-11F4-48EA-A249-455860A07127}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ABF362C1-11F4-48EA-A249-455860A07127}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ABF362C1-11F4-48EA-A249-455860A07127}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ABF362C1-11F4-48EA-A249-455860A07127}.Release|Any CPU.Build.0 = Release|Any CPU
+		{288365DB-BAB7-4F61-8405-5918611E20A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{288365DB-BAB7-4F61-8405-5918611E20A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{288365DB-BAB7-4F61-8405-5918611E20A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{288365DB-BAB7-4F61-8405-5918611E20A7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{95CFF84B-8B97-4CFA-9EC9-CFEA9E97CE30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{95CFF84B-8B97-4CFA-9EC9-CFEA9E97CE30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{95CFF84B-8B97-4CFA-9EC9-CFEA9E97CE30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{95CFF84B-8B97-4CFA-9EC9-CFEA9E97CE30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9FC6A861-083F-4F51-9A32-A14C9F86740B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9FC6A861-083F-4F51-9A32-A14C9F86740B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9FC6A861-083F-4F51-9A32-A14C9F86740B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9FC6A861-083F-4F51-9A32-A14C9F86740B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD456A35-0E68-43CF-A36D-62CF87FA7FD5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD456A35-0E68-43CF-A36D-62CF87FA7FD5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD456A35-0E68-43CF-A36D-62CF87FA7FD5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD456A35-0E68-43CF-A36D-62CF87FA7FD5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A44350D8-67F5-4B8E-BCC7-2692BC091109} = {CCE4A943-DA0D-44F1-AC6B-21EF68F600E2}
+		{AEA7DAF5-2C62-4FF2-A967-C9266C2527F3} = {CCE4A943-DA0D-44F1-AC6B-21EF68F600E2}
+		{892D603B-CD5A-47E7-8A26-61CB8DFEC98B} = {CCE4A943-DA0D-44F1-AC6B-21EF68F600E2}
+		{FDE75FE0-D09D-4154-BEBC-4F0759C0B8A0} = {CCE4A943-DA0D-44F1-AC6B-21EF68F600E2}
+		{ABF362C1-11F4-48EA-A249-455860A07127} = {CCE4A943-DA0D-44F1-AC6B-21EF68F600E2}
+		{288365DB-BAB7-4F61-8405-5918611E20A7} = {CCE4A943-DA0D-44F1-AC6B-21EF68F600E2}
+		{95CFF84B-8B97-4CFA-9EC9-CFEA9E97CE30} = {CCE4A943-DA0D-44F1-AC6B-21EF68F600E2}
+		{9FC6A861-083F-4F51-9A32-A14C9F86740B} = {CCE4A943-DA0D-44F1-AC6B-21EF68F600E2}
+		{FD456A35-0E68-43CF-A36D-62CF87FA7FD5} = {1B004F05-126E-4BA7-A543-05EB052ECB5D}
+	EndGlobalSection
+EndGlobal

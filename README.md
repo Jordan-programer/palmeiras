@@ -1,29 +1,58 @@
 # HotelGest — Palmeiras Suite Hotel (Módulo 1: Reservas e Recepção)
 
-Projecto académico de Programação WEB (UNIA, 4º ano).  
-Inclui o **Site Público** (PT / EN), **Autenticação Comum** (partilhada pelos 4 módulos) e o **Módulo 1: Reservas e Recepção**.
+Sistema de gestão hoteleira **HotelGest** desenvolvido para o caso de estudo **Palmeiras Suite Hotel** (Talatona, Luanda Sul, Angola). Inclui o site público bilingue (**PT | EN**), a autenticação comum partilhada entre os 4 módulos e o **Módulo 1 (Reservas e Recepção)**.
 
 ---
 
-## 1. Como Correr Localmente
+## Stack Tecnológica
 
-### Backend (FastAPI + SQLite)
+- **Base de Dados**: Microsoft SQL Server (2022/2025/Express), base de dados única `HotelGest` com schemas por módulo (`auth`, `reservas`, `publico`, `rh`, `restaurante`, `housekeeping`).
+- **Backend**: C# 12, .NET 8 (LTS), ASP.NET Core Web API, Entity Framework Core 8 (`Microsoft.EntityFrameworkCore.SqlServer`), FluentValidation, JWT Bearer, QuestPDF, QRCoder, Swagger/OpenAPI.
+- **Testes**: xUnit, FluentAssertions, `WebApplicationFactory` com **Testcontainers.MsSql** (SQL Server 2022 real em Docker).
+- **Frontend**: TypeScript, React 18 + Vite, React Router, TanStack Query, react-i18next (`pt` / `en` no site público; `pt-AO` na área interna), Tailwind CSS, Zod, `html5-qrcode`.
+
+---
+
+## Como Correr Localmente (SQL Server + .NET 8)
+
+### 1. Arrancar o SQL Server (Docker)
+
+Copiar `.env.example` para `.env` na raiz `hotelgest/` e definir `MSSQL_SA_PASSWORD`:
+
+```bash
+cd hotelgest
+docker compose up -d
+```
+
+*(Alternativa em Windows sem Docker: usar SQL Server Express ou LocalDB e ajustar a connection string em `user-secrets`.)*
+
+### 2. Configurar Segredos e Aplicar Migrações
+
+```bash
+cd hotelgest/backend/src/HotelGest.Api
+dotnet user-secrets set "ConnectionStrings:Default" "Server=localhost,1433;Database=HotelGest;User Id=sa;Password=<SUA_PASSWORD>;TrustServerCertificate=True;Encrypt=True"
+dotnet ef database update --context AuthDbContext --project ..\HotelGest.Auth
+dotnet ef database update --context ReservasDbContext --project ..\HotelGest.Reservas
+dotnet run -- seed
+dotnet run
+```
+
+*(Para o grupo: aplicar as migrações pela ordem `Auth` -> `rh` -> `Reservas` -> `Public` ou executar os scripts SQL idempotentes em `database/scripts/01_auth.sql` e `02_reservas.sql` e `database/seed/seed_reservas.sql` no SSMS / Azure Data Studio.)*
+
+Comandos úteis em `hotelgest/backend/src/HotelGest.Api`:
+- Auditoria nocturna (fecho do dia): `dotnet run -- fecho-dia`
+- Documentação Swagger: `http://localhost:5000/api/docs`
+
+### 3. Testes Automáticos (Backend — requer Docker aberto)
 
 ```bash
 cd hotelgest/backend
-python -m venv .venv
-.\.venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-alembic upgrade head
-python -m app.seed
-uvicorn app.main:app --reload
+dotnet test
 ```
 
-- API disponível em: `http://127.0.0.1:8000`
-- Documentação Swagger / OpenAPI: `http://127.0.0.1:8000/docs`
+*(Em Windows sem Docker, pode definir `HOTELGEST_TEST_CONNECTION_STRING` para apontar para o LocalDB.)*
 
-### Frontend (React + Vite + TypeScript)
+### 4. Frontend (React + Vite)
 
 ```bash
 cd hotelgest/frontend
@@ -31,62 +60,31 @@ npm install
 npm run dev
 ```
 
-- Site e aplicação disponíveis em: `http://localhost:5173`
+---
 
-### Executar Testes (Backend)
+## Segurança e Backup do SQL Server
 
-```bash
-cd hotelgest/backend
-.\.venv\Scripts\python.exe -m pytest -v
-```
+Consultar [database/scripts/00_security_and_backup.sql](database/scripts/00_security_and_backup.sql) para criar o utilizador de aplicação com privilégios limitados (`hotelgest_app`) e exemplos de `BACKUP DATABASE` / `RESTORE DATABASE`.
 
 ---
 
-## 2. Utilizadores de Teste (Seed)
+## Utilizadores de Teste (Desenvolvimento)
 
-| Perfil | Utilizador | Palavra-passe | Rota Inicial |
+| Perfil | Utilizador | Palavra-passe | Rota após login |
 |---|---|---|---|
-| `administrador` | `admin` | `Admin123!` | `/admin` |
-| `recepcionista` | `recepcao` | `Recepcao123!` | `/reservas` |
-| `gestor` | `gestor` | `Gestor123!` | `/reservas` |
-| `empregado_mesa` | `mesa` | `Mesa123!` | `/restaurante` |
-| `cozinha` | `cozinha` | `Cozinha123!` | `/restaurante` |
-| `governanta` | `governanta` | `Governanta123!` | `/housekeeping` |
-| `limpeza` | `limpeza` | `Limpeza123!` | `/housekeeping` |
-| `tecnico_manutencao` | `manutencao` | `Manutencao123!` | `/housekeeping` |
-| `gestor_rh` | `rh` | `Rh123!` | `/rh-financeiro` |
-| `contabilista` | `contabilidade` | `Contabilidade123!` | `/rh-financeiro` |
+| `administrador` | `admin` | `admin123` | `/admin` |
+| `recepcionista` | `recepcao1` | `recepcao123` | `/reservas` |
+| `gestor` | `gestor1` | `gestor123` | `/reservas` |
+| `empregado_mesa` | `mesa1` | `mesa123` | `/restaurante` |
+| `cozinha` | `cozinha1` | `cozinha123` | `/restaurante` |
+| `governanta` | `governanta1` | `governanta123` | `/housekeeping` |
+| `limpeza` | `limpeza1` | `limpeza123` | `/housekeeping` |
+| `tecnico_manutencao` | `manutencao1` | `manutencao123` | `/housekeeping` |
+| `gestor_rh` | `rh1` | `rh123456` | `/rh-financeiro` |
+| `contabilista` | `contabilista1` | `contabilista123` | `/rh-financeiro` |
 
 ---
 
-## 3. Mapa de Rotas
+## Contrato de Integração
 
-### Site Público (sem login)
-- `/` — Início (Hero, pesquisa de disponibilidade, missão, 6 suítes, gastronomia, experiências, rodapé)
-- `/quartos` — Catálogo de Quartos e Suítes (tarifas época baixa/alta)
-- `/restaurantes` — Restaurantes e Bares
-- `/eventos` — Reuniões e Eventos (salas e pedido de proposta)
-- `/spa` — Spa e Ginásio
-- `/viagens` — Viagens e Experiências
-- `/contacto` — Contacto e Localização
-- `/sobre`, `/servicos`, `/novidades` — Páginas institucionais
-- `/reservar` — Motor de reservas online em 3 passos
-- `/consultar-reserva` — Consulta de reserva por código `PSH-AAAA-XXXX`
-
-### Área Interna (autenticada)
-- `/login` — Autenticação comum
-- `/admin` — Visão transversal do Administrador
-- `/reservas` — Painel do M1 (`/reservas/mapa`, `/reservas/disponibilidade`, `/reservas/lista`, `/reservas/checkin`, `/reservas/checkout`, `/reservas/clientes`, `/reservas/quartos-tarifas`, `/reservas/pagamentos`, `/reservas/relatorios`)
-- `/restaurante`, `/housekeeping`, `/rh-financeiro` — Placeholders protegidos para os restantes módulos
-
----
-
-## 4. O Que Ficou Como Stub / Para o Grupo
-
-1. **M2 (Restaurante e Serviços), M3 (Housekeeping) e M4 (RH e Financeiro)**: routers de exemplo no backend e páginas placeholder no frontend.
-2. **Tabela `funcionario`**: stub mínimo em `backend/app/shared/auth/models.py` (marcado para substituição pela tabela definitiva do M4).
-3. **Adaptador de consumos M2**: `backend/app/modules/reservas/adapters/consumos.py` devolve lista vazia por omissão até activar `INTEGRACAO_M2=true`.
-4. **Subscritores de eventos**: `core/events.py` já grava na tabela outbox `evento_integracao`; falta ligar os subscritores do M3 (`hospedagem.checkout`) e do M4.
-5. **Mapa de localização**: placeholder configurável em `ContactoPage.tsx` (pode ser ligado a Leaflet/Google Maps).
-
-Consulte o contrato completo de integração em `docs/INTEGRACAO.md`.
+Consultar [docs/INTEGRACAO.md](docs/INTEGRACAO.md) para detalhes de schemas, migrações e integração dos módulos M2, M3 e M4.

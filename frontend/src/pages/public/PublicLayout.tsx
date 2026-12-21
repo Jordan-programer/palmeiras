@@ -33,9 +33,10 @@ export function PublicLayout({ children }: { children: ReactNode }) {
     { to: "/", label: t("nav.home"), end: true },
     { to: "/quartos", label: t("nav.rooms") },
     { to: "/restaurantes", label: t("nav.dining") },
+    { to: "/jool", label: "Jool Chocolate" },
+    { to: "/viagens", label: t("nav.travel") },
     { to: "/eventos", label: t("nav.events") },
     { to: "/spa", label: t("nav.spa") },
-    { to: "/viagens", label: t("nav.travel") },
     { to: "/contacto", label: t("nav.contact") },
   ];
 

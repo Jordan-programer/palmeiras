@@ -14,12 +14,14 @@ import { HomePage } from "./pages/public/HomePage";
 import { QuartosPage } from "./pages/public/QuartosPage";
 import { RestaurantesPage } from "./pages/public/RestaurantesPage";
 import { EventosPage } from "./pages/public/EventosPage";
+import { JoolPage } from "./pages/public/JoolPage";
 import { SpaPage } from "./pages/public/SpaPage";
 import { ViagensPage } from "./pages/public/ViagensPage";
 import { ContactoPage } from "./pages/public/ContactoPage";
 import { NovidadesPage, ServicosPage, SobrePage } from "./pages/public/InstitucionalPages";
 import { ReservarPage } from "./pages/public/ReservarPage";
 import { ConsultarReservaPage } from "./pages/public/ConsultarReservaPage";
+import { VerificarQrPage } from "./pages/public/VerificarQrPage";
 
 // Autenticação e Placeholders
 import { LoginPage } from "./pages/LoginPage";
@@ -41,6 +43,10 @@ import { ClientesPage } from "./modules/reservas/ClientesPage";
 import { QuartosTarifasPage } from "./modules/reservas/QuartosTarifasPage";
 import { PagamentosPage } from "./modules/reservas/PagamentosPage";
 import { RelatoriosPage } from "./modules/reservas/RelatoriosPage";
+import { CaixaAuditoriaPage } from "./modules/reservas/CaixaAuditoriaPage";
+import { ConfiguracoesPage } from "./modules/reservas/ConfiguracoesPage";
+import { ScannerPage } from "./modules/reservas/ScannerPage";
+import { SiteInboxPage } from "./modules/reservas/SiteInboxPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -61,6 +67,7 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/quartos" element={<QuartosPage />} />
             <Route path="/restaurantes" element={<RestaurantesPage />} />
+            <Route path="/jool" element={<JoolPage />} />
             <Route path="/eventos" element={<EventosPage />} />
             <Route path="/spa" element={<SpaPage />} />
             <Route path="/viagens" element={<ViagensPage />} />
@@ -70,6 +77,7 @@ export function App() {
             <Route path="/novidades" element={<NovidadesPage />} />
             <Route path="/reservar" element={<ReservarPage />} />
             <Route path="/consultar-reserva" element={<ConsultarReservaPage />} />
+            <Route path="/r/:codigo" element={<VerificarQrPage />} />
 
             {/* Autenticação */}
             <Route path="/login" element={<LoginPage />} />
@@ -162,6 +170,38 @@ export function App() {
               element={
                 <ProtectedRoute allowedProfiles={PERFIS_MODULO_RESERVAS}>
                   <RelatoriosPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/reservas/caixa-auditoria"
+              element={
+                <ProtectedRoute allowedProfiles={PERFIS_MODULO_RESERVAS}>
+                  <CaixaAuditoriaPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/reservas/configuracoes"
+              element={
+                <ProtectedRoute allowedProfiles={["gestor", "administrador"]}>
+                  <ConfiguracoesPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/reservas/scanner"
+              element={
+                <ProtectedRoute allowedProfiles={PERFIS_MODULO_RESERVAS}>
+                  <ScannerPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/reservas/pedidos-site"
+              element={
+                <ProtectedRoute allowedProfiles={PERFIS_MODULO_RESERVAS}>
+                  <SiteInboxPage />
                 </ProtectedRoute>
               }
             />

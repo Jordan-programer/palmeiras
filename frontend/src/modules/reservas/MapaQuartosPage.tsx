@@ -111,6 +111,13 @@ export function MapaQuartosPage() {
                     Quarto {selecionado.numero}
                   </h3>
                   <p className="text-sm text-charcoal-muted">{selecionado.tipo_designacao}</p>
+                  {(selecionado.area_m2 || selecionado.camas_resumo) && (
+                    <p className="text-xs text-forest mt-1">
+                      {selecionado.area_m2 ? `${selecionado.area_m2} m²` : ""}
+                      {selecionado.n_casas_banho ? ` · ${selecionado.n_casas_banho} WC` : ""}
+                      {selecionado.camas_resumo ? ` · ${selecionado.camas_resumo}` : ""}
+                    </p>
+                  )}
                 </div>
                 <StatusBadge estado={selecionado.estado} />
               </div>

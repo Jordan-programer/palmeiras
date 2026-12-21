@@ -7,7 +7,41 @@ export type EstadoReserva =
   | "concluida"
   | "no_show";
 export type MetodoPagamento = "numerario" | "tpa" | "transferencia";
-export type TipoPagamento = "sinal" | "final";
+export type TipoPagamento = "sinal" | "final" | "reembolso" | "penalizacao";
+export type EstadoPagamento = "confirmado" | "por_validar" | "estornado";
+export type OrigemReserva = "site" | "recepcao" | "telefone" | "empresa";
+
+export interface ConfiguracaoHotel {
+  chave: string;
+  valor: string;
+  descricao: string;
+  tipo: string;
+}
+
+export interface FechoCaixa {
+  id: number;
+  id_funcionario: number;
+  data: string;
+  turno: string;
+  total_numerario: number;
+  total_tpa: number;
+  total_transferencia: number;
+  total_declarado: number;
+  diferenca: number;
+  estado: string;
+}
+
+export interface LogAuditoria {
+  id: number;
+  id_utilizador: number | null;
+  accao: string;
+  entidade: string;
+  id_entidade: number | null;
+  antes_json: string | null;
+  depois_json: string | null;
+  data_hora: string;
+  ip: string | null;
+}
 
 export interface UtilizadorInfo {
   id_utilizador: number;
@@ -61,13 +95,51 @@ export interface HotelInfo {
   espacos_gastronomia: EspacoGastronomia[];
 }
 
+export interface Comodidade {
+  id_comodidade: number;
+  codigo: string;
+  nome_pt: string;
+  nome_en: string;
+  categoria: string;
+}
+
+export interface TipoQuartoFoto {
+  id_foto: number;
+  id_tipo: number;
+  caminho: string;
+  legenda_pt: string;
+  legenda_en: string;
+  categoria: string;
+  ordem: number;
+  principal: boolean;
+  hash_conteudo: string;
+}
+
 export interface PublicTipoQuarto {
   id_tipo: number;
   designacao: string;
   descricao: string;
   capacidade: number;
+  max_hospedes?: number;
+  camas_sofa?: number;
+  area_m2?: number;
+  n_quartos_dormir?: number;
+  n_casas_banho?: number;
+  camas_resumo?: string;
+  camas_resumo_en?: string;
+  vista?: string;
+  entrada_privativa?: boolean;
+  varanda?: boolean;
+  jacuzzi?: boolean;
+  acesso_lounge_executivo?: boolean;
+  sala_estar?: boolean;
+  sala_jantar?: boolean;
+  kitchenette?: boolean;
   comodidades: string[];
+  comodidades_codigos?: string[];
   imagem: string;
+  galeria?: string[];
+  fotos?: TipoQuartoFoto[];
   preco_atual: number;
   preco_baixa: number;
   preco_alta: number;
@@ -78,14 +150,32 @@ export interface PublicDisponibilidadeItem {
   designacao: string;
   descricao: string;
   capacidade: number;
+  max_hospedes?: number;
+  camas_sofa?: number;
+  area_m2?: number;
+  n_quartos_dormir?: number;
+  n_casas_banho?: number;
+  camas_resumo?: string;
+  vista?: string;
+  entrada_privativa?: boolean;
+  varanda?: boolean;
+  jacuzzi?: boolean;
+  acesso_lounge_executivo?: boolean;
   comodidades: string[];
   imagem: string;
+  galeria?: string[];
+  fotos?: TipoQuartoFoto[];
   quartos_disponiveis: number;
   noites: number;
   valor_total: number;
+  suplemento_extra?: number;
+  sinal_valor?: number;
+  noites_detalhe?: Array<{ data: string; epoca: string; preco: number }>;
+  politica_cancelamento?: string;
 }
 
 export interface PublicReservaOut {
+  id_reserva?: number;
   codigo: string;
   estado: EstadoReserva;
   tipo_designacao: string;
@@ -96,6 +186,8 @@ export interface PublicReservaOut {
   valor_total: number;
   cliente_nome: string;
   data_criacao: string;
+  qr_url?: string | null;
+  idioma?: string;
 }
 
 export interface Cliente {
@@ -122,8 +214,26 @@ export interface TipoQuarto {
   designacao: string;
   descricao: string;
   capacidade: number;
+  max_hospedes: number;
+  area_m2: number;
+  n_quartos_dormir: number;
+  n_casas_banho: number;
+  camas_json: string;
+  camas_resumo: string;
+  camas_sofa: number;
+  vista: string;
+  entrada_privativa: boolean;
+  varanda: boolean;
+  jacuzzi: boolean;
+  acesso_lounge_executivo: boolean;
+  sala_estar: boolean;
+  sala_jantar: boolean;
+  kitchenette: boolean;
   comodidades: string;
+  comodidades_codigos: string[];
   imagem: string;
+  galeria: string[];
+  fotos?: TipoQuartoFoto[];
   tarifas: Tarifa[];
 }
 
@@ -135,6 +245,13 @@ export interface Quarto {
   estado: EstadoQuarto;
   tipo_designacao: string | null;
   capacidade: number | null;
+  max_hospedes?: number | null;
+  area_m2?: number | null;
+  n_quartos_dormir?: number | null;
+  n_casas_banho?: number | null;
+  camas_resumo?: string | null;
+  vista?: string | null;
+  entrada_privativa?: boolean;
 }
 
 export interface Reserva {
@@ -153,6 +270,8 @@ export interface Reserva {
   valor_total: number;
   data_criacao: string;
   id_funcionario: number | null;
+  origem?: string;
+  pedidos_especiais?: string | null;
 }
 
 export interface Hospedagem {
@@ -200,6 +319,9 @@ export interface Pagamento {
   valor: number;
   metodo: MetodoPagamento;
   tipo: TipoPagamento;
+  estado?: EstadoPagamento;
+  numero_comprovativo?: string | null;
+  motivo_estorno?: string | null;
   data_pagamento: string;
   id_funcionario: number;
 }

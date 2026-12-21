@@ -8,16 +8,21 @@ import {
   CalendarSearch,
   CreditCard,
   Grid2x2,
+  Inbox,
   LayoutDashboard,
   LogIn,
   LogOut,
+  QrCode,
+  Settings,
+  ShieldCheck,
   Users,
 } from "lucide-react";
 import { apiFetch } from "../../shared/api/client";
+import { useAuth } from "../../shared/auth/AuthContext";
 import type { PainelM1 } from "../../shared/types";
 import { AppShell, type AppShellMenuItem } from "../../shared/components/AppShell";
 
-const MENU_M1: AppShellMenuItem[] = [
+const MENU_M1_BASE: AppShellMenuItem[] = [
   { label: "Painel", to: "/reservas", icon: <LayoutDashboard className="w-4 h-4" />, end: true },
   { label: "Mapa de Quartos", to: "/reservas/mapa", icon: <Grid2x2 className="w-4 h-4" /> },
   {
@@ -28,6 +33,7 @@ const MENU_M1: AppShellMenuItem[] = [
   { label: "Reservas", to: "/reservas/lista", icon: <CalendarCheck className="w-4 h-4" /> },
   { label: "Check-in", to: "/reservas/checkin", icon: <LogIn className="w-4 h-4" /> },
   { label: "Check-out", to: "/reservas/checkout", icon: <LogOut className="w-4 h-4" /> },
+  { label: "Scanner QR", to: "/reservas/scanner", icon: <QrCode className="w-4 h-4" /> },
   { label: "Clientes", to: "/reservas/clientes", icon: <Users className="w-4 h-4" /> },
   {
     label: "Quartos e Tarifas",
@@ -35,7 +41,13 @@ const MENU_M1: AppShellMenuItem[] = [
     icon: <BedDouble className="w-4 h-4" />,
   },
   { label: "Pagamentos", to: "/reservas/pagamentos", icon: <CreditCard className="w-4 h-4" /> },
+  {
+    label: "Caixa e Fecho de Dia",
+    to: "/reservas/caixa-auditoria",
+    icon: <ShieldCheck className="w-4 h-4" />,
+  },
   { label: "Relatórios", to: "/reservas/relatorios", icon: <BarChart3 className="w-4 h-4" /> },
+  { label: "Pedidos do site", to: "/reservas/pedidos-site", icon: <Inbox className="w-4 h-4" /> },
 ];
 
 export function ReservasShell({
@@ -45,11 +57,36 @@ export function ReservasShell({
   pageTitle: string;
   children: ReactNode;
 }) {
+  const { user } = useAuth();
+  const isGestorOuAdmin = user?.perfil === "gestor" || user?.perfil === "administrador";
+  const menuItems: AppShellMenuItem[] = isGestorOuAdmin
+    ? [
+        ...MENU_M1_BASE,
+        {
+          label: "Configurações",
+          to: "/reservas/configuracoes",
+          icon: <Settings className="w-4 h-4" />,
+        },
+      ]
+    : MENU_M1_BASE;
+
   const { data: painel } = useQuery({
     queryKey: ["m1-painel-resumo"],
     queryFn: () => apiFetch<PainelM1>("/api/reservas/painel"),
     refetchInterval: 30000,
   });
+
+  const { data: inboxResumo } = useQuery({
+    queryKey: ["m1-inbox-resumo"],
+    queryFn: () => apiFetch<{ total_por_tratar: number }>("/api/reservas/site-inbox/resumo"),
+    refetchInterval: 30000,
+  });
+
+  const menuComBadge = menuItems.map((m) =>
+    m.to === "/reservas/pedidos-site" && (inboxResumo?.total_por_tratar ?? 0) > 0
+      ? { ...m, label: `Pedidos do site (${inboxResumo?.total_por_tratar})` }
+      : m
+  );
 
   const rightPanel = (
     <div className="space-y-6">
@@ -113,7 +150,7 @@ export function ReservasShell({
   );
 
   return (
-    <AppShell pageTitle={pageTitle} menuItems={MENU_M1} rightPanel={rightPanel}>
+    <AppShell pageTitle={pageTitle} menuItems={menuComBadge} rightPanel={rightPanel}>
       {children}
     </AppShell>
   );

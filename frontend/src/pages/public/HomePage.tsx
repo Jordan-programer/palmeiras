@@ -6,6 +6,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { apiFetch } from "../../shared/api/client";
 import type { HotelInfo, PublicTipoQuarto } from "../../shared/types";
 import { adicionarDiasISO, formatarKz, hojeISO } from "../../shared/utils/format";
+import { SuitePhotoCarousel } from "../../shared/ui/SuitePhotoCarousel";
 import { PublicLayout } from "./PublicLayout";
 
 export function HomePage() {
@@ -210,17 +211,23 @@ export function HomePage() {
                 className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
               >
                 <div className={`md:col-span-4 ${idx % 2 === 1 ? "md:order-2" : ""}`}>
-                  <img
-                    src={suite.imagem}
+                  <SuitePhotoCarousel
+                    images={suite.galeria && suite.galeria.length > 0 ? suite.galeria : [suite.imagem]}
                     alt={suite.designacao}
-                    className="w-full h-56 object-cover rounded-sm"
+                    className="h-56"
                   />
                 </div>
                 <div className="md:col-span-5 space-y-2">
                   <p className="text-[11px] uppercase tracking-[0.2em] text-gold-dark">
-                    {t("home.suites.capacity", { count: suite.capacidade })}
+                    {suite.area_m2 ?? 30} m² · {t("home.suites.capacity", { count: suite.capacidade })}
+                    {suite.max_hospedes && suite.max_hospedes > suite.capacidade
+                      ? ` (máx. ${suite.max_hospedes})`
+                      : ""}
                   </p>
                   <h3 className="font-display text-2xl text-charcoal">{suite.designacao}</h3>
+                  {suite.camas_resumo && (
+                    <p className="text-xs text-forest">{suite.camas_resumo}</p>
+                  )}
                   <p className="text-sm text-charcoal-muted leading-relaxed">{suite.descricao}</p>
                 </div>
                 <div className="md:col-span-3 md:text-right space-y-3">
@@ -339,17 +346,15 @@ export function HomePage() {
                       <span className="text-[11px] uppercase tracking-[0.2em] text-gold-dark">
                         {tipo}
                       </span>
-                      {espaco.brevemente && (
-                        <span className="px-2 py-0.5 text-[10px] uppercase tracking-widest bg-gold/20 text-gold-dark border border-gold/40 rounded-sm">
-                          {t("home.dining.comingSoon")}
-                        </span>
-                      )}
+                      <span className="px-2 py-0.5 text-[10px] uppercase tracking-widest bg-[#4A2C1D]/15 text-[#4A2C1D] border border-[#4A2C1D]/30 rounded-sm">
+                        {isEn ? "Chocolate atelier" : "Atelier de chocolate"}
+                      </span>
                     </div>
                     <h3 className="font-display text-2xl sm:text-3xl text-charcoal">{nome}</h3>
                     <p className="text-sm text-charcoal-muted leading-relaxed">{desc}</p>
                     <Link
-                      to="/restaurantes"
-                      className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-forest hover:text-gold-dark"
+                      to="/jool"
+                      className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#4A2C1D] hover:text-gold-dark"
                     >
                       <span>{t("home.dining.learnMore")}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
