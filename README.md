@@ -7,13 +7,13 @@ Sistema de gestão hoteleira **HotelGest** desenvolvido para o caso de estudo **
 ## Stack Tecnológica
 
 - **Base de Dados**: Microsoft SQL Server (2022/2025/Express), base de dados única `HotelGest` com schemas por módulo (`auth`, `reservas`, `publico`, `rh`, `restaurante`, `housekeeping`).
-- **Backend**: C# 12, .NET 8 (LTS), ASP.NET Core Web API, Entity Framework Core 8 (`Microsoft.EntityFrameworkCore.SqlServer`), FluentValidation, JWT Bearer, QuestPDF, QRCoder, Swagger/OpenAPI.
+- **Backend**: C# 14, .NET 10 (LTS), ASP.NET Core Web API, Entity Framework Core 10 (`Microsoft.EntityFrameworkCore.SqlServer`), FluentValidation, JWT Bearer, QuestPDF, QRCoder, Swagger/OpenAPI.
 - **Testes**: xUnit, FluentAssertions, `WebApplicationFactory` com **Testcontainers.MsSql** (SQL Server 2022 real em Docker).
 - **Frontend**: TypeScript, React 18 + Vite, React Router, TanStack Query, react-i18next (`pt` / `en` no site público; `pt-AO` na área interna), Tailwind CSS, Zod, `html5-qrcode`.
 
 ---
 
-## Como Correr Localmente (SQL Server + .NET 8)
+## Como Correr Localmente (SQL Server + .NET 10)
 
 ### 1. Arrancar o SQL Server (Docker)
 

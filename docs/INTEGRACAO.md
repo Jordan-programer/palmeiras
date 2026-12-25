@@ -1,6 +1,6 @@
-# Contrato de Integração — Sistema HotelGest (C# / .NET 8 + SQL Server)
+# Contrato de Integração — Sistema HotelGest (C# / .NET 10 + SQL Server)
 
-Este documento define o contrato técnico para integrar os 4 módulos do Sistema HotelGest (**Palmeiras Suite Hotel**) numa única solução .NET 8 com base de dados **Microsoft SQL Server** partilhada (`HotelGest`).
+Este documento define o contrato técnico para integrar os 4 módulos do Sistema HotelGest (**Palmeiras Suite Hotel**) numa única solução .NET 10 com base de dados **Microsoft SQL Server** partilhada (`HotelGest`).
 
 ---
 
